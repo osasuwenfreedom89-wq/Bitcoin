@@ -1,0 +1,1164 @@
+html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Secure Banking App</title>
+  <style>
+    :root {
+      --primary: #007bff;
+      --primary-dark: #0056b3;
+      --success: #28a745;
+      --danger: #dc3545;
+      --warning: #ffc107;
+      --light: #f8f9fa;
+      --dark: #343a40;
+      --gray: #6c757d;
+    }
+    
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    
+    body { 
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+      background: linear-gradient(135deg, #f0f2f5 0%, #e1e5eb 100%); 
+      margin: 0; 
+      padding: 0; 
+      min-height: 100vh;
+      color: var(--dark);
+    }
+    
+    header { 
+      background: var(--primary); 
+      color: white; 
+      padding: 20px; 
+      text-align: center; 
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1); 
+      position: relative;
+    }
+    
+    .header-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    .user-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .logout-btn {
+      background: rgba(255,255,255,0.2);
+      color: white;
+      border: 1px solid rgba(255,255,255,0.3);
+      padding: 5px 10px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    
+    .logout-btn:hover {
+      background: rgba(255,255,255,0.3);
+    }
+    
+    nav { 
+      display: flex; 
+      justify-content: center;
+      background: #fff; 
+      padding: 10px; 
+      box-shadow: 0 2px 5px rgba(0,0,0,0.05); 
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    
+    nav button { 
+      padding: 12px 20px; 
+      border: none; 
+      background: #eee; 
+      cursor: pointer; 
+      border-radius: 5px; 
+      margin: 0 5px;
+      transition: all 0.3s;
+      font-weight: 500;
+    }
+    
+    nav button:hover { 
+      background: #ddd; 
+    }
+    
+    nav button.active { 
+      background: var(--primary); 
+      color: white; 
+      box-shadow: 0 2px 5px rgba(0,123,255,0.3);
+    }
+    
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    
+    section { 
+      display: none; 
+      padding: 20px; 
+      animation: fadeIn 0.3s ease-in-out; 
+    }
+    
+    section.active { 
+      display: block; 
+    }
+    
+    @keyframes fadeIn { 
+      from {opacity: 0;} 
+      to {opacity: 1;} 
+    }
+    
+    input, select, button, textarea { 
+      padding: 12px; 
+      margin: 8px 0; 
+      width: 100%; 
+      box-sizing: border-box; 
+      border-radius: 5px; 
+      border: 1px solid #ccc; 
+      font-size: 16px;
+    }
+    
+    textarea {
+      min-height: 100px;
+      font-family: monospace;
+      font-size: 14px;
+    }
+    
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(0,123,255,0.25);
+    }
+    
+    button {
+      background: var(--primary);
+      color: white;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s;
+    }
+    
+    button:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+    
+    button:active {
+      transform: translateY(0);
+    }
+    
+    button.secondary {
+      background: var(--gray);
+    }
+    
+    button.secondary:hover {
+      background: #5a6268;
+    }
+    
+    button.danger {
+      background: var(--danger);
+    }
+    
+    button.danger:hover {
+      background: #c82333;
+    }
+    
+    button.success {
+      background: var(--success);
+    }
+    
+    button.success:hover {
+      background: #218838;
+    }
+    
+    .card { 
+      background: white; 
+      padding: 20px; 
+      margin: 15px 0; 
+      border-radius: 10px; 
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05); 
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+    
+    .transaction { 
+      background: white; 
+      margin: 10px 0; 
+      padding: 15px; 
+      border-left: 5px solid var(--primary); 
+      border-radius: 5px; 
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+    
+    .transaction.negative {
+      border-left-color: var(--danger);
+    }
+    
+    .transaction.positive {
+      border-left-color: var(--success);
+    }
+    
+    .copy-btn { 
+      background: var(--primary); 
+      color: white; 
+      border: none; 
+      padding: 5px 10px; 
+      border-radius: 5px; 
+      cursor: pointer; 
+      font-size: 12px;
+    }
+    
+    .login-section { 
+      text-align: center; 
+      padding: 40px 20px; 
+      max-width: 500px;
+      margin: 50px auto;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+    
+    .form-group {
+      margin-bottom: 20px;
+      text-align: left;
+    }
+    
+    label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: 500;
+    }
+    
+    .balance {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--primary);
+      margin: 10px 0;
+    }
+    
+    .account-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    
+    .alert {
+      padding: 12px 15px;
+      border-radius: 5px;
+      margin: 15px 0;
+    }
+    
+    .alert-success {
+      background: #d4edda;
+      color: #155724;
+      border: 1px solid #c3e6cb;
+    }
+    
+    .alert-danger {
+      background: #f8d7da;
+      color: #721c24;
+      border: 1px solid #f5c6cb;
+    }
+    
+    .alert-info {
+      background: #d1ecf1;
+      color: #0c5460;
+      border: 1px solid #bee5eb;
+    }
+    
+    .alert-warning {
+      background: #fff3cd;
+      color: #856404;
+      border: 1px solid #ffeaa7;
+    }
+    
+    .hidden {
+      display: none;
+    }
+    
+    .card-input-group {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 10px;
+    }
+    
+    .transaction-filters {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+    
+    .transaction-filters select {
+      width: auto;
+    }
+    
+    .data-transfer-buttons {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 15px 0;
+    }
+    
+    @media (max-width: 768px) {
+      .header-content {
+        flex-direction: column;
+        gap: 10px;
+      }
+      
+      nav {
+        flex-wrap: wrap;
+      }
+      
+      nav button {
+        flex: 1;
+        min-width: 120px;
+        margin: 5px;
+      }
+      
+      .account-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .card-input-group {
+        grid-template-columns: 1fr;
+      }
+      
+      .data-transfer-buttons {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-content">
+      <h1>💼 Secure Banking App</h1>
+      <div id="userInfo" class="user-info hidden">
+        <span id="userName"></span>
+        <button class="logout-btn" onclick="logout()">Logout</button>
+      </div>
+    </div>
+  </header>
+  
+  <!-- Login Section -->
+  <section id="login" class="login-section active">
+    <h2>Welcome to Secure Banking</h2>
+    <p>Please log in to access your account</p>
+    
+    <div class="form-group">
+      <label for="loginIBAN">IBAN</label>
+      <input type="text" id="loginIBAN" placeholder="Enter your IBAN" />
+    </div>
+    
+    <div class="form-group">
+      <label for="loginPIN">PIN</label>
+      <input type="password" id="loginPIN" placeholder="Enter your PIN" maxlength="4" />
+    </div>
+    
+    <button onclick="login()">Log In</button>
+    
+    <div class="alert alert-info" style="margin-top: 20px;">
+      <strong>Demo Accounts:</strong><br>
+      • Admin: IBAN <code>GB29NWBK60161331926819</code> | PIN <code>1234</code><br>
+      • User: IBAN <code>GB82WEST12345698765432</code> | PIN <code>5678</code>
+    </div>
+    
+    <div class="alert alert-info" style="margin-top: 10px;">
+      <strong>How to use:</strong><br>
+      1. Copy and paste the IBANs above<br>
+      2. Use the exact PIN codes<br>
+      3. Admin can create new accounts<br>
+      4. Try transferring money between accounts
+    </div>
+  </section>
+
+  <!-- Main App Sections (Hidden until login) -->
+  <div id="mainApp" class="container" style="display: none;">
+    <nav>
+      <button onclick="showTab('overview')" class="active">Overview</button>
+      <button onclick="showTab('transactions')">Transactions</button>
+      <button onclick="showTab('transfer')">Transfer</button>
+      <button onclick="showTab('deposit')">Deposit</button>
+    </nav>
+
+    <section id="overview" class="active">
+      <h2>🏦 Account Overview</h2>
+      
+      <div id="accountInfo"></div>
+      
+      <div id="adminSection" class="hidden">
+        <h3>Admin Functions</h3>
+        <div class="card">
+          <h4>Create New Account</h4>
+          <input type="text" id="newName" placeholder="Customer Name" />
+          <input type="text" id="newPIN" placeholder="4-digit PIN" maxlength="4" />
+          <button onclick="createAccount()">Create Account</button>
+        </div>
+
+        <!-- Data Transfer Section -->
+        <div class="card">
+          <h4>🔗 Transfer Data Between Devices</h4>
+          <p style="margin-bottom: 15px; color: var(--gray);">
+            Export your banking data to use on another device
+          </p>
+          
+          <div class="data-transfer-buttons">
+            <button class="success" onclick="exportData()">
+              📤 Export All Data
+            </button>
+            <button class="secondary" onclick="showAccountDetails()">
+              📋 Show Account Details
+            </button>
+          </div>
+          
+          <div class="form-group">
+            <label for="importData">Import Data (Paste exported data):</label>
+            <textarea id="importData" placeholder='Paste exported JSON data here...'></textarea>
+            <button class="success" onclick="importData()">📥 Import Data</button>
+          </div>
+          
+          <div class="alert alert-warning">
+            <strong>Note:</strong> Importing will replace ALL current data on this device.
+            Make sure to export first if you want to keep existing data.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="transactions">
+      <h2>📄 Transaction History</h2>
+      
+      <div class="transaction-filters">
+        <select id="transactionTypeFilter">
+          <option value="all">All Transactions</option>
+          <option value="deposit">Deposits</option>
+          <option value="withdrawal">Withdrawals</option>
+          <option value="transfer">Transfers</option>
+        </select>
+        
+        <select id="transactionDateFilter">
+          <option value="all">All Time</option>
+          <option value="week">Last 7 Days</option>
+          <option value="month">Last 30 Days</option>
+        </select>
+        
+        <button onclick="updateTransactions()" class="secondary">Apply Filters</button>
+      </div>
+      
+      <div id="transactionList"></div>
+    </section>
+
+    <section id="transfer">
+      <h2>💸 Transfer Money</h2>
+      <div class="card">
+        <div class="form-group">
+          <label for="fromAccount">From Account</label>
+          <select id="fromAccount">
+            <!-- Populated dynamically -->
+          </select>
+        </div>
+        
+        <div class="form-group">
+          <label for="toIBAN">Recipient IBAN</label>
+          <input type="text" id="toIBAN" placeholder="Recipient IBAN" />
+        </div>
+        
+        <div class="form-group">
+          <label for="transferAmount">Amount (€)</label>
+          <input type="number" id="transferAmount" placeholder="Amount" min="0.01" step="0.01" />
+        </div>
+        
+        <div class="form-group">
+          <label for="transferDescription">Description (Optional)</label>
+          <input type="text" id="transferDescription" placeholder="Description" />
+        </div>
+        
+        <button onclick="transferMoney()">Send Transfer</button>
+      </div>
+    </section>
+
+    <section id="deposit">
+      <h2>💳 Card Deposit</h2>
+      <div class="card">
+        <div class="form-group">
+          <label for="depositAccount">Deposit To</label>
+          <select id="depositAccount">
+            <!-- Populated dynamically -->
+          </select>
+        </div>
+        
+        <div class="form-group">
+          <label for="cardNumber">Card Number</label>
+          <input type="text" id="cardNumber" placeholder="Card Number" maxlength="19" />
+        </div>
+        
+        <div class="card-input-group">
+          <div class="form-group">
+            <label for="expiry">Expiry (MM/YY)</label>
+            <input type="text" id="expiry" placeholder="MM/YY" maxlength="5" />
+          </div>
+          
+          <div class="form-group">
+            <label for="cvv">CVV</label>
+            <input type="text" id="cvv" placeholder="CVV" maxlength="3" />
+          </div>
+        </div>
+        
+        <div class="form-group">
+          <label for="cardName">Cardholder Name</label>
+          <input type="text" id="cardName" placeholder="Cardholder Name" />
+        </div>
+        
+        <div class="form-group">
+          <label for="depositAmount">Deposit Amount (€)</label>
+          <input type="number" id="depositAmount" placeholder="Deposit Amount" min="0.01" step="0.01" />
+        </div>
+        
+        <button onclick="startDeposit()">Confirm Deposit</button>
+        
+        <div id="verifySection" class="hidden">
+          <div class="alert alert-info">
+            A verification code has been sent to your registered email/phone.
+          </div>
+          <div class="form-group">
+            <label for="verifyCode">Verification Code</label>
+            <input type="text" id="verifyCode" placeholder="Enter Verification Code" maxlength="6" />
+          </div>
+          <button onclick="verifyDeposit()">Submit Code</button>
+        </div>
+        
+        <div id="depositStatus"></div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // Initialize database with demo accounts
+    let db = JSON.parse(localStorage.getItem("accountDatabase")) || {
+      "GB29NWBK60161331926819": {
+        name: "Admin Account",
+        balance: 5000.00,
+        pin: "1234",
+        isAdmin: true,
+        transactions: []
+      },
+      "GB82WEST12345698765432": {
+        name: "John Doe",
+        balance: 1500.00,
+        pin: "5678",
+        isAdmin: false,
+        transactions: [
+          {
+            id: "tx001",
+            type: "Initial Deposit",
+            amount: 1500.00,
+            timestamp: new Date().toISOString(),
+            status: "completed"
+          }
+        ]
+      }
+    };
+    
+    let loggedInIBAN = null;
+    let currentCode = "";
+    let pendingDeposit = null;
+
+    // Utility functions
+    function saveDB() {
+      localStorage.setItem("accountDatabase", JSON.stringify(db));
+    }
+
+    function formatIBAN(iban) {
+      return iban.replace(/(.{4})/g, '$1 ').trim();
+    }
+
+    function formatCurrency(amount) {
+      return new Intl.NumberFormat('en-US', {
+        style: 'currency',
+        currency: 'EUR'
+      }).format(amount);
+    }
+
+    function generateTransactionId() {
+      return 'tx_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+    }
+
+    function validateIBAN(iban) {
+      const cleanIBAN = iban.replace(/\s/g, '');
+      return /^[A-Z]{2}\d{2}[A-Z0-9]{11,30}$/.test(cleanIBAN) && db[cleanIBAN];
+    }
+
+    function validateAmount(amount) {
+      return !isNaN(amount) && amount > 0;
+    }
+
+    function validatePIN(pin) {
+      return /^\d{4}$/.test(pin);
+    }
+
+    function showAlert(message, type = 'info', elementId = null) {
+      const alert = document.createElement('div');
+      alert.className = `alert alert-${type}`;
+      alert.innerHTML = message;
+      
+      if (elementId) {
+        const element = document.getElementById(elementId);
+        if (element) {
+          element.prepend(alert);
+        }
+      } else {
+        const activeSection = document.querySelector('section.active');
+        if (activeSection) {
+          activeSection.prepend(alert);
+        }
+      }
+      
+      setTimeout(() => {
+        alert.remove();
+      }, 5000);
+    }
+
+    // Data Transfer Functions
+    function exportData() {
+      const data = localStorage.getItem("accountDatabase");
+      
+      // Create downloadable file
+      const blob = new Blob([data], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "banking-data.json";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      
+      // Also show data in textarea for easy copying
+      const textarea = document.getElementById("importData");
+      if (textarea) {
+        textarea.value = data;
+      }
+      
+      showAlert("✅ Data exported! You can:<br>" +
+               "1. Save the downloaded file<br>" +
+               "2. Copy the text above to share<br>" +
+               "3. Use the import feature on another device", "success");
+    }
+
+    function importData() {
+      const textarea = document.getElementById("importData");
+      if (!textarea || !textarea.value.trim()) {
+        showAlert("Please paste the exported data first", "danger");
+        return;
+      }
+      
+      try {
+        const data = JSON.parse(textarea.value);
+        
+        // Basic validation
+        if (typeof data === 'object' && data !== null) {
+          if (confirm("⚠️ This will replace ALL current data on this device. Continue?")) {
+            localStorage.setItem("accountDatabase", textarea.value);
+            showAlert("✅ Data imported successfully! Refreshing...", "success");
+            setTimeout(() => {
+              location.reload(); // Refresh to load new data
+            }, 2000);
+          }
+        } else {
+          showAlert("Invalid data format", "danger");
+        }
+      } catch (e) {
+        showAlert("Invalid JSON data. Please check the format.", "danger");
+      }
+    }
+
+    function showAccountDetails() {
+      let details = "=== BANK ACCOUNT DETAILS ===\n\n";
+      for (let iban in db) {
+        const acc = db[iban];
+        details += `👤 Name: ${acc.name}\n`;
+        details += `🏦 IBAN: ${iban}\n`;
+        details += `🔒 PIN: ${acc.pin}\n`;
+        details += `💰 Balance: ${formatCurrency(acc.balance)}\n`;
+        details += `👑 Admin: ${acc.isAdmin ? 'Yes' : 'No'}\n`;
+        details += `📊 Transactions: ${acc.transactions.length}\n`;
+        details += "─".repeat(40) + "\n";
+      }
+      
+      // Show in alert and also copy to clipboard
+      alert(details);
+      navigator.clipboard.writeText(details);
+      showAlert("Account details copied to clipboard!", "success");
+    }
+
+    // Authentication functions
+    function login() {
+      const iban = document.getElementById("loginIBAN").value.replace(/\s/g, '');
+      const pin = document.getElementById("loginPIN").value;
+      
+      if (!iban || !pin) {
+        showAlert('Please enter both IBAN and PIN', 'danger', 'login');
+        return;
+      }
+      
+      if (!validatePIN(pin)) {
+        showAlert('PIN must be 4 digits', 'danger', 'login');
+        return;
+      }
+      
+      if (db[iban] && db[iban].pin === pin) {
+        loggedInIBAN = iban;
+        document.getElementById("login").style.display = "none";
+        document.getElementById("mainApp").style.display = "block";
+        
+        document.getElementById("userInfo").classList.remove("hidden");
+        document.getElementById("userName").textContent = db[iban].name;
+        
+        updateOverview();
+        updateTransactions();
+        populateAccountSelects();
+        
+        showAlert(`Welcome back, ${db[iban].name}!`, 'success');
+      } else {
+        showAlert('Invalid IBAN or PIN. Use the demo accounts shown below.', 'danger', 'login');
+      }
+    }
+
+    function logout() {
+      loggedInIBAN = null;
+      document.getElementById("mainApp").style.display = "none";
+      document.getElementById("login").style.display = "block";
+      document.getElementById("userInfo").classList.add("hidden");
+      document.getElementById("loginIBAN").value = "";
+      document.getElementById("loginPIN").value = "";
+    }
+
+    // Navigation
+    function showTab(tab) {
+      document.querySelectorAll("nav button").forEach(btn => btn.classList.remove("active"));
+      document.querySelectorAll("section").forEach(sec => sec.classList.remove("active"));
+      
+      const navButton = document.querySelector(`nav button[onclick="showTab('${tab}')"]`);
+      if (navButton) {
+        navButton.classList.add("active");
+      }
+      
+      const section = document.getElementById(tab);
+      if (section) {
+        section.classList.add("active");
+      }
+      
+      if (tab === "overview") updateOverview();
+      if (tab === "transactions") updateTransactions();
+    }
+
+    // Account management
+    function createAccount() {
+      if (!db[loggedInIBAN].isAdmin) {
+        showAlert('Only administrators can create accounts', 'danger');
+        return;
+      }
+      
+      const name = document.getElementById("newName").value.trim();
+      const pin = document.getElementById("newPIN").value;
+      
+      if (!name) {
+        showAlert('Please enter customer name', 'danger');
+        return;
+      }
+      
+      if (!validatePIN(pin)) {
+        showAlert('PIN must be 4 digits', 'danger');
+        return;
+      }
+      
+      const countryCode = 'GB';
+      const checkDigits = Math.floor(10 + Math.random() * 90).toString();
+      const bankCode = 'NWBK';
+      const sortCode = Math.floor(100000 + Math.random() * 900000).toString();
+      const accountNumber = Math.floor(10000000 + Math.random() * 90000000).toString();
+      
+      const iban = countryCode + checkDigits + bankCode + sortCode + accountNumber;
+      
+      db[iban] = {
+        name: name,
+        balance: 0,
+        pin: pin,
+        isAdmin: false,
+        transactions: []
+      };
+      
+      saveDB();
+      updateOverview();
+      
+      document.getElementById("newName").value = "";
+      document.getElementById("newPIN").value = "";
+      
+      showAlert(`Account created for ${name} with IBAN: ${formatIBAN(iban)}`, 'success');
+    }
+
+    function updateOverview() {
+      let html = "";
+      if (!loggedInIBAN) return;
+      
+      const user = db[loggedInIBAN];
+      
+      if (user.isAdmin) {
+        document.getElementById("adminSection").classList.remove("hidden");
+        
+        html = '<div class="account-grid">';
+        for (let iban in db) {
+          const account = db[iban];
+          html += `<div class="card">
+            <h3>${account.name}</h3>
+            <p>IBAN: ${formatIBAN(iban)} <button class="copy-btn" onclick="copyIBAN('${iban}')">Copy</button></p>
+            <div class="balance">${formatCurrency(account.balance)}</div>
+            <p>Last Transaction: ${account.transactions.length > 0 ? 
+              new Date(account.transactions[account.transactions.length-1].timestamp).toLocaleDateString() : 
+              'No transactions'}</p>
+          </div>`;
+        }
+        html += '</div>';
+      } else {
+        document.getElementById("adminSection").classList.add("hidden");
+        
+        html = `<div class="card">
+          <h3>${user.name}</h3>
+          <p>IBAN: ${formatIBAN(loggedInIBAN)} <button class="copy-btn" onclick="copyIBAN('${loggedInIBAN}')">Copy</button></p>
+          <div class="balance">${formatCurrency(user.balance)}</div>
+          <p>Account Type: Standard Current Account</p>
+        </div>`;
+      }
+      
+      document.getElementById("accountInfo").innerHTML = html;
+    }
+
+    function populateAccountSelects() {
+      const fromAccountSelect = document.getElementById("fromAccount");
+      const depositAccountSelect = document.getElementById("depositAccount");
+      
+      fromAccountSelect.innerHTML = '';
+      depositAccountSelect.innerHTML = '';
+      
+      if (db[loggedInIBAN].isAdmin) {
+        for (let iban in db) {
+          const option = document.createElement("option");
+          option.value = iban;
+          option.textContent = `${db[iban].name} (${formatIBAN(iban)}) - ${formatCurrency(db[iban].balance)}`;
+          fromAccountSelect.appendChild(option);
+          
+          const depositOption = option.cloneNode(true);
+          depositAccountSelect.appendChild(depositOption);
+        }
+      } else {
+        const option = document.createElement("option");
+        option.value = loggedInIBAN;
+        option.textContent = `${db[loggedInIBAN].name} (${formatIBAN(loggedInIBAN)}) - ${formatCurrency(db[loggedInIBAN].balance)}`;
+        fromAccountSelect.appendChild(option);
+        
+        const depositOption = option.cloneNode(true);
+        depositAccountSelect.appendChild(depositOption);
+      }
+    }
+
+    function copyIBAN(iban) {
+      navigator.clipboard.writeText(iban);
+      showAlert('IBAN copied to clipboard', 'success');
+    }
+
+    // Transaction functions
+    function updateTransactions() {
+      let html = "";
+      if (!loggedInIBAN) return;
+      
+      let transactions = [];
+      const typeFilter = document.getElementById("transactionTypeFilter").value;
+      const dateFilter = document.getElementById("transactionDateFilter").value;
+      
+      if (db[loggedInIBAN].isAdmin) {
+        for (let iban in db) {
+          transactions = transactions.concat(
+            db[iban].transactions.map(tx => ({...tx, account: iban}))
+          );
+        }
+      } else {
+        transactions = db[loggedInIBAN].transactions.map(tx => ({...tx, account: loggedInIBAN}));
+      }
+      
+      if (typeFilter !== 'all') {
+        transactions = transactions.filter(tx => {
+          if (typeFilter === 'deposit') return tx.amount > 0;
+          if (typeFilter === 'withdrawal') return tx.amount < 0;
+          if (typeFilter === 'transfer') return tx.type && tx.type.includes('Transfer');
+          return true;
+        });
+      }
+      
+      if (dateFilter !== 'all') {
+        const now = new Date();
+        const filterDate = new Date();
+        
+        if (dateFilter === 'week') {
+          filterDate.setDate(now.getDate() - 7);
+        } else if (dateFilter === 'month') {
+          filterDate.setMonth(now.getMonth() - 1);
+        }
+        
+        transactions = transactions.filter(tx => new Date(tx.timestamp) >= filterDate);
+      }
+      
+      transactions.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+      
+      if (transactions.length === 0) {
+        html = "<div class='alert alert-info'>No transactions found matching your criteria.</div>";
+      } else {
+        transactions.forEach(tx => {
+          const amountClass = tx.amount < 0 ? "negative" : "positive";
+          const date = new Date(tx.timestamp).toLocaleDateString();
+          const time = new Date(tx.timestamp).toLocaleTimeString();
+          
+          html += `<div class="transaction ${amountClass}">
+            <div style="display: flex; justify-content: space-between;">
+              <strong>${tx.type || 'Transaction'}</strong>
+              <span>${formatCurrency(tx.amount)}</span>
+            </div>
+            <div style="font-size: 0.9em; color: var(--gray); margin-top: 5px;">
+              ${date} at ${time}
+              ${tx.account && db[loggedInIBAN].isAdmin ? `<br>Account: ${db[tx.account].name}` : ''}
+              ${tx.from && tx.from !== tx.account ? `<br>From: ${db[tx.from] ? db[tx.from].name : tx.from}` : ''}
+              ${tx.to && tx.to !== tx.account ? `<br>To: ${db[tx.to] ? db[tx.to].name : tx.to}` : ''}
+              ${tx.description ? `<br>Description: ${tx.description}` : ''}
+              ${tx.status ? `<br>Status: ${tx.status}` : ''}
+            </div>
+          </div>`;
+        });
+      }
+      
+      document.getElementById("transactionList").innerHTML = html;
+    }
+
+    function transferMoney() {
+      const fromIBAN = document.getElementById("fromAccount").value;
+      const toIBAN = document.getElementById("toIBAN").value.replace(/\s/g, '');
+      const amount = parseFloat(document.getElementById("transferAmount").value);
+      const description = document.getElementById("transferDescription").value.trim();
+      
+      if (!fromIBAN || !toIBAN) {
+        showAlert('Please enter recipient IBAN', 'danger');
+        return;
+      }
+      
+      if (!validateIBAN(toIBAN)) {
+        showAlert('Invalid recipient IBAN', 'danger');
+        return;
+      }
+      
+      if (fromIBAN === toIBAN) {
+        showAlert('Cannot transfer to the same account', 'danger');
+        return;
+      }
+      
+      if (!validateAmount(amount)) {
+        showAlert('Please enter a valid amount', 'danger');
+        return;
+      }
+      
+      if (db[fromIBAN].balance < amount) {
+        showAlert('Insufficient funds', 'danger');
+        return;
+      }
+      
+      const timestamp = new Date().toISOString();
+      const txId = generateTransactionId();
+
+      db[fromIBAN].balance -= amount;
+      db[toIBAN].balance += amount;
+
+      const txFrom = { 
+        id: txId,
+        type: "Transfer Out", 
+        from: fromIBAN, 
+        to: toIBAN, 
+        amount: -amount, 
+        timestamp: timestamp,
+        description: description,
+        status: "completed"
+      };
+      
+      const txTo = { 
+        id: txId,
+        type: "Transfer In", 
+        from: fromIBAN, 
+        to: toIBAN, 
+        amount: amount, 
+        timestamp: timestamp,
+        description: description,
+        status: "completed"
+      };
+
+      db[fromIBAN].transactions.push(txFrom);
+      db[toIBAN].transactions.push(txTo);
+
+      saveDB();
+      updateOverview();
+      updateTransactions();
+      populateAccountSelects();
+      
+      document.getElementById("toIBAN").value = "";
+      document.getElementById("transferAmount").value = "";
+      document.getElementById("transferDescription").value = "";
+      
+      showAlert(`Transfer of ${formatCurrency(amount)} completed successfully!`, 'success');
+    }
+
+    function startDeposit() {
+      const account = document.getElementById("depositAccount").value;
+      const cardNumber = document.getElementById("cardNumber").value.replace(/\s/g, '');
+      const expiry = document.getElementById("expiry").value.trim();
+      const cvv = document.getElementById("cvv").value.trim();
+      const cardName = document.getElementById("cardName").value.trim();
+      const amount = parseFloat(document.getElementById("depositAmount").value);
+      
+      if (!cardNumber || cardNumber.length < 16) {
+        showAlert('Please enter a valid card number', 'danger');
+        return;
+      }
+      
+      if (!expiry || !/^\d{2}\/\d{2}$/.test(expiry)) {
+        showAlert('Please enter a valid expiry date (MM/YY)', 'danger');
+        return;
+      }
+      
+      if (!cvv || !/^\d{3,4}$/.test(cvv)) {
+        showAlert('Please enter a valid CVV', 'danger');
+        return;
+      }
+      
+      if (!cardName) {
+        showAlert('Please enter cardholder name', 'danger');
+        return;
+      }
+      
+      if (!validateAmount(amount)) {
+        showAlert('Please enter a valid deposit amount', 'danger');
+        return;
+      }
+      
+      currentCode = Math.floor(100000 + Math.random() * 900000).toString();
+      
+      pendingDeposit = {
+        account: account,
+        amount: amount,
+        timestamp: new Date().toISOString()
+      };
+      
+      document.getElementById("verifySection").classList.remove("hidden");
+      document.getElementById("depositStatus").innerHTML = "";
+      
+      console.log("Verification code for deposit:", currentCode);
+      
+      showAlert(`Verification code sent to your registered contact method`, 'info');
+    }
+
+    function verifyDeposit() {
+      const code = document.getElementById("verifyCode").value.trim();
+      
+      if (!pendingDeposit) {
+        showAlert('No pending deposit found', 'danger');
+        return;
+      }
+      
+      if (code === currentCode) {
+        const { account, amount, timestamp } = pendingDeposit;
+        
+        db[account].balance += amount;
+        
+        const transaction = {
+          id: generateTransactionId(),
+          type: "Card Deposit", 
+          amount: amount, 
+          timestamp: timestamp,
+          status: "completed"
+        };
+        
+        db[account].transactions.push(transaction);
+        saveDB();
+        
+        document.getElementById("depositStatus").innerHTML = 
+          `<div class="alert alert-success">Deposit Approved! ${formatCurrency(amount)} added to your account.</div>`;
+        
+        document.getElementById("cardNumber").value = "";
+        document.getElementById("expiry").value = "";
+        document.getElementById("cvv").value = "";
+        document.getElementById("cardName").value = "";
+        document.getElementById("depositAmount").value = "";
+        document.getElementById("verifyCode").value = "";
+        document.getElementById("verifySection").classList.add("hidden");
+        
+        updateOverview();
+        updateTransactions();
+        populateAccountSelects();
+        
+        pendingDeposit = null;
+        currentCode = "";
+      } else {
+        document.getElementById("depositStatus").innerHTML = 
+          `<div class="alert alert-danger">Incorrect verification code. Please try again.</div>`;
+      }
+    }
+
+    // Input formatting helpers
+    document.getElementById('cardNumber')?.addEventListener('input', function(e) {
+      let value = e.target.value.replace(/\s/g, '');
+      if (value.length > 0) {
+        value = value.match(new RegExp('.{1,4}', 'g')).join(' ');
+      }
+      e.target.value = value;
+    });
+
+    document.getElementById('expiry')?.addEventListener('input', function(e) {
+      let value = e.target.value.replace(/\D/g, '');
+      if (value.length >= 2) {
+        value = value.substring(0, 2) + '/' + value.substring(2, 4);
+      }
+      e.target.value = value;
+    });
+
+    document.getElementById('cvv')?.addEventListener('input', function(e) {
+      e.target.value = e.target.value.replace(/\D/g, '').substring(0, 4);
+    });
+
+    document.getElementById('loginPIN')?.addEventListener('input', function(e) {
+      e.target.value = e.target.value.replace(/\D/g, '').substring(0, 4);
+    });
+
+    document.getElementById('newPIN')?.addEventListener('input', function(e) {
+      e.target.value = e.target.value.replace(/\D/g, '').substring(0, 4);
+    });
+
+    // Initialize the app
+    saveDB();
+  </script>
+</body>
+</html>
